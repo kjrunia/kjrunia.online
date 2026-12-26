@@ -1,0 +1,161 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - CNAME
+    - flags/
+    - images/
+
+website:
+  site-url: https://kjrunia.info
+  favicon: images/favicon.svg
+  title: "KJ Runia · Mathematics & Physics"
+  description: "Postgraduate MSc Mathematics student (Open University) interested in Galois theory, coding theory, and quantum physics."
+  navbar:
+    collapse: true
+    left:
+      - href: index.qmd
+        text: Home
+    right:
+      - href: index.qmd
+        text: '<img src="/flags/united-kingdom.svg" class="nav-flag" alt="" /> EN'
+      - href: nl/index.qmd
+        text: '<img src="/flags/netherlands.svg" class="nav-flag" alt="" /> NL'
+
+format:
+  html:
+    theme: sketchy
+    toc: false
+    grid:
+      body-width: 700px
+    include-in-header:
+      - text: |
+          <style>
+          /* Vlaggen in de navbar: even hoog als de letters (cap height) en
+             met de verhouding van de Nederlandse vlag (breedte:hoogte = 3:2). */
+          .nav-flag {
+            height: 0.7em;        /* fallback voor oudere browsers */
+            height: 1cap;         /* exact de kapitaalhoogte van de letters */
+            width: auto;
+            aspect-ratio: 3 / 2;
+            margin-right: 0.3em;
+          }
+
+          /* Diplomasfoto rechtsboven de About-tekst. pointer-events: none
+             voorkomt rechtsklikmenu en slepen van de afbeelding. */
+          .grad-photo {
+            float: right;
+            width: 220px;
+            height: auto;
+            margin: 0 0 0.75rem 1rem;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            border: 2px solid #333;
+          }
+          @media (max-width: 600px) {
+            /* Op smalle schermen: geen float (die perst de tekst in een
+               smalle strook), maar gecentreerd boven de tekst. */
+            .grad-photo {
+              float: none;
+              display: block;
+              width: min(100%, 320px);
+              margin: 0 auto 1rem auto;
+            }
+          }
+          h2 { clear: both; }
+
+          /* Navbar: witte binnenkant met handgetekende rand.
+             Het Sketchy-thema maakt de navbar standaard donkergrijs met
+             witte tekst; de variabelen hieronder draaien dat om naar
+             donkere tekst op wit. De attribute-selector is nodig omdat
+             .navbar[data-bs-theme=dark] anders zwaarder weegt. */
+          .navbar,
+          .navbar[data-bs-theme="dark"] {
+            background-color: #fff;
+            --bs-navbar-color: #333;
+            --bs-navbar-hover-color: #000;
+            --bs-navbar-active-color: #000;
+            --bs-navbar-brand-color: #333;
+            --bs-navbar-brand-hover-color: #000;
+            --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23333' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            border: 2px solid #333;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            margin: 0.75rem;
+          }
+
+          /* Home-link als outline-knop (klassen worden via script gezet).
+             De navbar-regels zijn specifieker dan .btn, dus hieronder
+             worden padding, rand en (hover/active-)kleuren expliciet
+             gezet met de knop-variabelen van het thema. */
+          .navbar .nav-link.btn-outline-primary {
+            padding: 0.25rem 0.75rem;
+            margin: 0.15rem 0.25rem;
+            color: var(--bs-btn-color);
+            /* Volledige shorthand nodig: .nav-link zet border: 0 en komt
+               in de theme-CSS na .btn, dus alleen border-color zetten
+               geeft geen zichtbare rand. */
+            border: 2px solid var(--bs-btn-border-color);
+            border-radius: 255px 25px 225px 25px / 25px 225px 25px 255px;
+          }
+          .navbar .nav-link.btn-outline-primary:hover,
+          .navbar .nav-link.btn-outline-primary:focus {
+            color: var(--bs-btn-hover-color);
+            background-color: var(--bs-btn-hover-bg);
+            border-color: var(--bs-btn-hover-border-color);
+          }
+          /* De knop van de huidige pagina is ingevuld (active-klasse van
+             de navbar); tijdens het klikken eveneens (:active). */
+          .navbar .nav-link.btn-outline-primary.active,
+          .navbar .nav-link.btn-outline-primary:active {
+            color: var(--bs-btn-active-color);
+            background-color: var(--bs-btn-active-bg);
+            border-color: var(--bs-btn-active-border-color);
+          }
+
+          /* Iets meer ruimte tussen opsommingstekens in de inhoud.
+             Bewust afgeschermd op #quarto-content: de navbar gebruikt
+             ook li-elementen maar valt buiten deze container. */
+          #quarto-content li {
+            margin-bottom: 0.4em;
+          }
+          #quarto-content li:last-child {
+            margin-bottom: 0;
+          }
+          </style>
+    include-after-body:
+      - text: |
+          <script>
+          (() => {
+            // Taalwisselaar: toon alleen de link naar de ANDERE taal.
+            // Op EN-pagina's blijft de NL-link staan, op NL-pagina's de EN-link.
+            const path = window.location.pathname.replace(/\/index\.html$/, '/');
+            const isNL = path === '/nl/' || path.startsWith('/nl/');
+            const isNLHome = path === '/nl/';
+            document.querySelectorAll('.navbar .nav-link').forEach(a => {
+              const label = (a.querySelector('.menu-text')?.textContent || '').trim();
+              const hide = (isNL && label === 'NL') || (!isNL && label === 'EN');
+              if (hide) {
+                const item = a.closest('.nav-item');
+                if (item) item.style.display = 'none';
+              }
+              // Home- en taalknoppen als outline-knop in de primaire themakleur
+              if (label === 'Home' || label === 'EN' || label === 'NL') {
+                a.classList.add('btn', 'btn-outline-primary');
+              }
+              if (label === 'Home') {
+                if (isNL) {
+                  // Op NL-pagina's wijst Home naar de Nederlandse homepage
+                  a.setAttribute('href', '/nl/');
+                  if (isNLHome) {
+                    // Quarto markeert op /nl/ de (verborgen) NL-taallink als
+                    // actief; markeer de Home-knop hier zelf. De knop wijst
+                    // nu naar de huidige pagina, dus aria-current klopt ook.
+                    a.classList.add('active');
+                    a.setAttribute('aria-current', 'page');
+                  }
+                }
+              }
+            });
+          })();
+          </script>

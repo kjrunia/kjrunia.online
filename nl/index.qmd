@@ -1,0 +1,29 @@
+---
+pagetitle: "Home"
+anchor-sections: false
+toc: false
+---
+
+# Over mij
+
+Hi,
+
+<img src="/images/graduation.webp" class="grad-photo" alt="KJ ontvangt zijn BSc-diploma op het podium">Ik ben KJ Runia MInstP AMIMA. Als een zogenaamde mature student volg ik als parttime postgraduate de MSc in de wiskunde aan de School of Mathematics van de Open Universiteit in het Verenigd Koninkrijk. Eerder behaalde ik in de zomer van 2026 een BSc (Honours) in de wiskunde en in de natuurkunde aan diezelfde prachtige universiteit.
+
+Omdat ik fulltime werk, kan ik alleen 's avonds en in het weekend studeren. Mijn interesses zijn onder meer Galoistheorie, coderingstheorie, algemene relativiteitstheorie en quantumfysica. Ik ben dus, als het erop aankomt, in hart en nieren een natuurkundige, vermomd als toegepast wiskundige. Zuivere wiskunde weet me af en toe wel te verleiden, maar het is zeker niet het hoofdgerecht van mijn eetlust.
+
+# Huidige projecten
+
+- Ik schrijf kleine artikelen op [OpenCurve](https://opencurve.info), een website met een beetje wiskunde en natuurkunde voor iedereen.
+- Op dit moment volg ik de module [M820 Calculus of Variations and Advanced Calculus](https://www.open.ac.uk/postgraduate/modules/m820/).
+
+# Beroepsorganisaties/wetenschappelijke genootschappen
+
+- Lid van [Institute of Physics (IOP)](https://www.iop.org/)
+- Geassocieerd lid van [Institute of Mathematics and its Applications (IMA)](https://ima.org.uk/)
+
+# Contact
+
+- BlueSky: [@kjrunia.bsky.social](https://bsky.app/profile/kjrunia.bsky.social)
+- Mastodon: [@kjrunia@mathstodon.xyz](https://mathstodon.xyz/@kjrunia)
+- LinkedIn: [kjrunia](https://www.linkedin.com/in/kjrunia/)

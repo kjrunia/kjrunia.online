@@ -1,0 +1,29 @@
+---
+pagetitle: "Home"
+anchor-sections: false
+toc: false
+---
+
+# About me
+
+Hi,
+
+<img src="/images/graduation.webp" class="grad-photo" alt="KJ receiving his BSc diploma on stage">My name is KJ Runia MInstP AMIMA. As a so-called mature student, I'm a part-time postgraduate student on the MSc in Mathematics at the Open University's School of Mathematics in the UK. I obtained a BSc (Honours) in Mathematics and Physics at the same amazing university in the summer of 2026.
+
+As I'm fully employed, I can only study in the evenings and during the weekend. My interests include Galois theory, coding theory, general relativity, and quantum physics. If anything, I'm a physicist at heart, disguised as an applied mathematician. While pure mathematics does manage to lure me away sometimes, it's certainly not the main course of my appetite.
+
+# Current projects
+
+- I write little articles on [OpenCurve](https://opencurve.info), a website with a bit of maths and physics for everyone.
+- At the moment, I'm studying module [M820 Calculus of Variations and Advanced Calculus](https://www.open.ac.uk/postgraduate/modules/m820/).
+
+# Chartered bodies/learned societies
+
+- Member of the [Institute of Physics (IOP)](https://www.iop.org/)
+- Associate Member of the [Institute of Mathematics and its Applications (IMA)](https://ima.org.uk/)
+
+# Contact
+
+- BlueSky: [@kjrunia.bsky.social](https://bsky.app/profile/kjrunia.bsky.social)
+- Mastodon: [@kjrunia@mathstodon.xyz](https://mathstodon.xyz/@kjrunia)
+- LinkedIn: [kjrunia](https://www.linkedin.com/in/kjrunia/)
