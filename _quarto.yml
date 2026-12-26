@@ -7,7 +7,7 @@ project:
     - images/
 
 website:
-  site-url: https://kjrunia.info
+  site-url: https://kjrunia.online
   favicon: images/favicon.svg
   title: "KJ Runia · Mathematics & Physics"
   description: "Postgraduate MSc Mathematics student (Open University) interested in Galois theory, coding theory, and quantum physics."

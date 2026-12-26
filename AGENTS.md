@@ -1,4 +1,4 @@
-# AGENTS.md — kjrunia.info
+# AGENTS.md — kjrunia.online
 
 Personal website of KJ Runia, built with Quarto. Local root: `/Users/kj/Developer/kjrunia.info`.
 
@@ -22,7 +22,7 @@ KJ works on this project from two places: **VE** (the Vibe extension in VS Code)
   - **Flag sizing**: `.nav-flag` uses `height: 1cap` (exactly the capital height of the EN/NL letters, with a `0.7em` fallback for older browsers) and `aspect-ratio: 3/2`, the Dutch flag ratio. The UK SVG is intrinsically 5:3 but is deliberately displayed at 3:2 so both flags match (KJ's explicit choice).
   - **Buttons**: the Home nav link and the EN/NL language links are outline buttons in the theme's primary color (#343a40). The script adds the classes `btn btn-outline-primary` to the links labelled "Home", "EN" and "NL"; the style block compensates for the more specific navbar rules (padding, hand-drawn border-radius `255px 25px 225px 25px/25px 225px 25px 255px`, and hover/active colors via the `--bs-btn-*` variables). The base rule must set the full `border` shorthand (not just `border-color`): Bootstrap's `.nav-link { border: 0 }` comes after `.btn` in the theme CSS and otherwise removes the button border entirely. The button of the current page renders filled (navbar `active` class), as it does while hovered or clicked (`:active`); other buttons stay outline. The language buttons always point to the other language, so they never carry `active` and stay outline except on hover/click.
   - **Language switcher script**: hides the link for the language the visitor is currently reading — on EN pages only the NL link is visible, on NL pages only the EN link (label-based matching on the `.menu-text` span; logic verified for `/`, `/index.html`, `/nl/` and `/nl/index.html`). On the NL homepage Quarto marks the (hidden) NL language link as active instead of Home, so the script adds the `active` class and `aria-current="page"` to the Home button itself when the path is exactly `/nl/` (deliberately not on future `/nl/` subpages). On all NL pages the script also rewrites the Home button's href to `/nl/`, so Home always means the home of the language being read (on EN pages it keeps Quarto's default link to the EN homepage). Without JavaScript the Home button on NL pages falls back to the EN homepage.
-- `CNAME` — GitHub Pages custom domain (kjrunia.info), listed under `project.resources`.
+- `CNAME` — GitHub Pages custom domain (kjrunia.online), listed under `project.resources`.
 
 Deliberately absent (do not recreate unless KJ asks):
 
