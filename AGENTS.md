@@ -1,6 +1,6 @@
 # AGENTS.md — kjrunia.online
 
-Personal website of KJ Runia, built with Quarto. Local root: `/Users/kj/Developer/kjrunia.info`.
+Personal website of KJ Runia, built with Quarto. Local root: `/Users/kj/Developer/kjrunia.info`. **Note:** the local folder name is legacy — the site's domain is **kjrunia.online** (CNAME, `site-url`, GitHub repo `kjrunia/kjrunia.online`). The folder was deliberately not renamed because the VS Code chat session is attached to it; if it is ever renamed (between sessions), update this line.
 
 KJ works on this project from two places: **VE** (the Vibe extension in VS Code) and **VD** (Vibe Desktop). This file is read by both, so keep it as the shared source of truth for project conventions.
 
