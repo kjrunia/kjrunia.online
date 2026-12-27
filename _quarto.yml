@@ -1,9 +1,10 @@
 project:
   type: website
   output-dir: _site
-  # Opt-in publiceren: ALLEEN deze bestanden worden gerenderd (KJ 2026-12-27).
-  # Een nieuwe post pas publiceren door hem hier toe te voegen + render + deploy.
-  # nu niet in deze lijst = bron staat wel op GitHub, maar verschijnt niet op de site.
+  # Opt-in publiceren (KJ 2026-12-27): ALLEEN deze bestanden worden bij een
+  # deploy gerenderd. Drafts staan in _quarto-preview.yml en worden alleen
+  # gerenderd met `quarto preview --profile preview`.
+  # Publiceren = regel verplaatsen van _quarto-preview.yml naar hier + render + deploy.
   render:
     - index.qmd
     - nl/index.qmd
@@ -25,7 +26,7 @@ website:
       - href: index.qmd
         text: Home
       - href: posts/index.qmd
-        text: Blog
+        text: Little notes
     right:
       - href: index.qmd
         text: '<img src="/flags/united-kingdom.svg" class="nav-flag" alt="" /> EN'
@@ -149,8 +150,8 @@ format:
                 const item = a.closest('.nav-item');
                 if (item) item.style.display = 'none';
               }
-              // Home-, Blog- en taalknoppen als outline-knop in de primaire themakleur
-              if (label === 'Home' || label === 'Blog' || label === 'EN' || label === 'NL') {
+              // Home-, Little notes- en taalknoppen als outline-knop in de primaire themakleur
+              if (label === 'Home' || label === 'Little notes' || label === 'EN' || label === 'NL') {
                 a.classList.add('btn', 'btn-outline-primary');
               }
               if (label === 'Home') {
@@ -166,28 +167,29 @@ format:
                   }
                 }
               }
-              if (label === 'Blog') {
+              if (label === 'Little notes') {
                 if (isNL) {
-                  // Op NL-pagina's wijst Blog naar het Nederlandse
-                  // blog-overzicht; Quarto laat de statische link naar de
-                  // EN-blog staan.
+                  // Op NL-pagina's wijst Little notes naar het Nederlandse
+                  // overzicht; Quarto laat de statische link naar de
+                  // EN-versie staan.
                   a.setAttribute('href', '/nl/posts/');
                   if (path === '/nl/posts/') {
-                    // Quarto markeert op de NL-blog de statische EN-link niet
-                    // als actief; markeer de Blog-knop hier zelf. De knop wijst
-                    // nu naar de huidige pagina, dus aria-current klopt ook.
+                    // Quarto markeert op de NL-overzichtspagina de statische
+                    // EN-link niet als actief; markeer de Little notes-knop
+                    // hier zelf. De knop wijst nu naar de huidige pagina,
+                    // dus aria-current klopt ook.
                     a.classList.add('active');
                     a.setAttribute('aria-current', 'page');
                   } else if (path.startsWith('/nl/posts/')) {
                     // Op een individuele blogpost wijst de knop naar het
-                    // blog-overzicht, niet naar de huidige pagina: wel actief
+                    // overzicht, niet naar de huidige pagina: wel actief
                     // markeren, maar zonder aria-current="page".
                     a.classList.add('active');
                   }
                 } else if (path.startsWith('/posts/') && path !== '/posts/') {
-                  // Op een EN-blogpost markeert Quarto de Blog-knop niet
-                  // actief; de knop wijst naar het overzicht, niet naar de
-                  // huidige pagina: wel actief, zonder aria-current="page".
+                  // Op een EN-blogpost markeert Quarto de Little notes-knop
+                  // niet actief; de knop wijst naar het overzicht, niet naar
+                  // de huidige pagina: wel actief, zonder aria-current="page".
                   a.classList.add('active');
                 }
               }

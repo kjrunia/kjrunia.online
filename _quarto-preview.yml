@@ -1,0 +1,12 @@
+# Preview-profiel (KJ 2026-12-27): rendert naast de gepubliceerde pagina's
+# uit _quarto.yml ook de drafts hieronder. De render-lijst van dit profiel
+# wordt samengevoegd met die in _quarto.yml (getest op Quarto 1.10.18).
+#
+# Gebruik:  quarto preview --profile preview --port 4188
+#
+# Publiceren van een draft = zijn regel hieronder VERPLAATSEN naar de
+# render-lijst in _quarto.yml (+ description invullen + render + deploy).
+project:
+  render:
+    # Drafts (posts die nog niet gepubliceerd zijn):
+    - nl/posts/mijn-strijd-tegen-mensen-die-of-gebruiken/index.qmd

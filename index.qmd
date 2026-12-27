@@ -16,7 +16,7 @@ As I'm fully employed, I can only study in the evenings and during the weekend. 
 
 - I write little articles on [OpenCurve](https://opencurve.info), a website with a bit of maths and physics for everyone.
 - At the moment, I'm studying module [M820 Calculus of Variations and Advanced Calculus](https://www.open.ac.uk/postgraduate/modules/m820/).
-- I write little notes on [this Blog](posts/index.qmd).
+- I write little notes on [Little notes](posts/index.qmd).
 
 # Chartered bodies/learned societies
 

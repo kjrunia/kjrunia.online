@@ -1,5 +1,5 @@
 ---
-pagetitle: "Blog"
+pagetitle: "Little notes"
 anchor-sections: false
 toc: false
 listing:
@@ -9,4 +9,4 @@ listing:
   fields: [date, title, description]
 ---
 
-# Blog
+# Little notes
