@@ -191,6 +191,10 @@ h2 { clear: both; }
     <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Home</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blog.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -667,8 +671,8 @@ h2 { clear: both; }
       const item = a.closest('.nav-item');
       if (item) item.style.display = 'none';
     }
-    // Home- en taalknoppen als outline-knop in de primaire themakleur
-    if (label === 'Home' || label === 'EN' || label === 'NL') {
+    // Home-, Blog- en taalknoppen als outline-knop in de primaire themakleur
+    if (label === 'Home' || label === 'Blog' || label === 'EN' || label === 'NL') {
       a.classList.add('btn', 'btn-outline-primary');
     }
     if (label === 'Home') {
@@ -682,6 +686,18 @@ h2 { clear: both; }
           a.classList.add('active');
           a.setAttribute('aria-current', 'page');
         }
+      }
+    }
+    if (label === 'Blog' && isNL) {
+      // Op NL-pagina's wijst Blog naar de Nederlandse blog;
+      // Quarto laat de statische link naar de EN-blog staan.
+      a.setAttribute('href', '/nl/blog.html');
+      if (path === '/nl/blog.html') {
+        // Quarto markeert op de NL-blog de statische EN-link niet
+        // als actief; markeer de Blog-knop hier zelf. De knop wijst
+        // nu naar de huidige pagina, dus aria-current klopt ook.
+        a.classList.add('active');
+        a.setAttribute('aria-current', 'page');
       }
     }
   });
