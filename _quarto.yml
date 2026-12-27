@@ -16,6 +16,8 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - href: blog.qmd
+        text: Blog
     right:
       - href: index.qmd
         text: '<img src="/flags/united-kingdom.svg" class="nav-flag" alt="" /> EN'
@@ -139,8 +141,8 @@ format:
                 const item = a.closest('.nav-item');
                 if (item) item.style.display = 'none';
               }
-              // Home- en taalknoppen als outline-knop in de primaire themakleur
-              if (label === 'Home' || label === 'EN' || label === 'NL') {
+              // Home-, Blog- en taalknoppen als outline-knop in de primaire themakleur
+              if (label === 'Home' || label === 'Blog' || label === 'EN' || label === 'NL') {
                 a.classList.add('btn', 'btn-outline-primary');
               }
               if (label === 'Home') {
@@ -154,6 +156,18 @@ format:
                     a.classList.add('active');
                     a.setAttribute('aria-current', 'page');
                   }
+                }
+              }
+              if (label === 'Blog' && isNL) {
+                // Op NL-pagina's wijst Blog naar de Nederlandse blog;
+                // Quarto laat de statische link naar de EN-blog staan.
+                a.setAttribute('href', '/nl/blog.html');
+                if (path === '/nl/blog.html') {
+                  // Quarto markeert op de NL-blog de statische EN-link niet
+                  // als actief; markeer de Blog-knop hier zelf. De knop wijst
+                  // nu naar de huidige pagina, dus aria-current klopt ook.
+                  a.classList.add('active');
+                  a.setAttribute('aria-current', 'page');
                 }
               }
             });
