@@ -1,24 +1,17 @@
 [
   {
+    "objectID": "nl/posts/index.html",
+    "href": "nl/posts/index.html",
+    "title": "Blog",
+    "section": "",
+    "text": "Blog\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGeen overeenkomsten"
+  },
+  {
     "objectID": "nl/index.html",
     "href": "nl/index.html",
     "title": "Over mij",
     "section": "",
     "text": "Over mij\nHi,\nIk ben KJ Runia MInstP AMIMA. Als een zogenaamde mature student volg ik als parttime postgraduate de MSc in de wiskunde aan de School of Mathematics van de Open Universiteit in het Verenigd Koninkrijk. Eerder behaalde ik in de zomer van 2026 een BSc (Honours) in de wiskunde en in de natuurkunde aan diezelfde prachtige universiteit.\nOmdat ik fulltime werk, kan ik alleen ’s avonds en in het weekend studeren. Mijn interesses zijn onder meer Galoistheorie, coderingstheorie, algemene relativiteitstheorie en quantumfysica. Ik ben dus, als het erop aankomt, in hart en nieren een natuurkundige, vermomd als toegepast wiskundige. Zuivere wiskunde weet me af en toe wel te verleiden, maar het is zeker niet het hoofdgerecht van mijn eetlust.\n\n\nHuidige projecten\n\nIk schrijf kleine artikelen op OpenCurve, een website met een beetje wiskunde en natuurkunde voor iedereen.\nOp dit moment volg ik de module M820 Calculus of Variations and Advanced Calculus.\nIk schrijf kleine notities op dit Blog.\n\n\n\nBeroepsorganisaties/wetenschappelijke genootschappen\n\nLid van Institute of Physics (IOP)\nGeassocieerd lid van Institute of Mathematics and its Applications (IMA)\n\n\n\nLezingen\n\nOp 18 december 2026 gaf ik een lezing over quantumfysica (en waarom fundamenteel onderzoek van levensbelang is) voor leden van Probus, afdeling Zelhem. Probus is een netwerk van lokale clubs voor gepensioneerde en deels gepensioneerde professionals, met gezelligheid en gastlezingen.\n\n\n\nContact\n\nE-mail: e-mail\nBlueSky: @kjrunia.bsky.social\nMastodon: @kjrunia@mathstodon.xyz\nLinkedIn: kjrunia"
-  },
-  {
-    "objectID": "nl/posts/mijn-strijd-tegen-mensen-die-of-gebruiken/index.html",
-    "href": "nl/posts/mijn-strijd-tegen-mensen-die-of-gebruiken/index.html",
-    "title": "Mijn strijd tegen mensen die ‘of’ gebruiken",
-    "section": "",
-    "text": "‘Komt het doordat jullie langs elkaar heen leven de laatste tijd of was het iets anders?’ Hoewel ik snap dat degene die de vraag stelt niet per se bedoelt dat het ’t één of het ander moet zijn waardoor de relatie van de bevraagde ten einde raakt, biedt deze vraag een indicatie van wat mijn bezwaar is tegen het dagelijkse gebruik ervan. Mijns inziens representeert dit accuraat genoeg hoe de mentale beslisbomen van heel veel mensen in elkaar steekt: binair.\nIn werkelijkheid is het einde van een relatie vaak multifactorieel. Zo kan de directe aanleiding zijn dat iemand vreemd is gegaan, maar dat sluit niet uit dat het koppel de laatste tijd langs elkaar heen is gaan leven. Misschien is het één wel een partiële oorzaak van het ander.\n\nWiskundig ‘of’\nIn de middelbare school leerden we in de les wiskunde al snel dat een vergelijking meer dan één oplossingen kan hebben. Neem een simpele vergelijking als deze:\n\\[ x^2 = 4. \\]\nOp de middelbare school leerden we dit de allereerste keer op te lossen door aan beide zijden van het is-gelijkteken de wortel te trekken:\n\\[ \\sqrt{x^2} = \\sqrt{4}. \\]\nDe wortel van een kwadraat van iets, is datzelfde iets: de wortel annuleerde, zogezegd, het kwadraat. Dus aan de linkerzijde kregen we dit:\n\\[ \\sqrt{x^2} = x. \\]\nAan de rechterzijde moet je simpelweg de wortel van een getal, hier het getal 4, berekenen. En wat keer wat is 4? Dat is natuurlijk 2, toch? Immers, \\(2 \\times 2 = 4.\\) Dus dan schreven we als naïeve scholieren:\n\\[ \\sqrt{4} = 2. \\]\nDit is echter niet het volledige verhaal! Er bestaat ook nog zoiets als negatieve getallen! En omdat we ook al snel leerden dat min keer min weer plus is, is het dus ook zo dat\n\\[ -2 \\times -2 = 4. \\]\nDus nu kunnen we de volledige oplossing geven:\n\\[\n\\begin{align}\n    x^2 &= 4,\\\\\n    \\sqrt{x^2} &= \\sqrt{4},\\\\\n    x = 2 \\vee x=-2.\n\\end{align}\n\\]\nDat tekentje \\(\\vee\\), dat op een v lijkt, betekent ‘of’: de oplossing voor \\(x^2 = 4\\) is \\(x=2\\) of \\(x=-2\\) óf allebei."
-  },
-  {
-    "objectID": "posts/index.html",
-    "href": "posts/index.html",
-    "title": "Blog",
-    "section": "",
-    "text": "Blog\n\n\n\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "index.html",
@@ -28,10 +21,10 @@
     "text": "About me\nHi,\nMy name is KJ Runia MInstP AMIMA. As a so-called mature student, I’m a part-time postgraduate student on the MSc in Mathematics at the Open University’s School of Mathematics in the UK. I obtained a BSc (Honours) in Mathematics and Physics at the same amazing university in the summer of 2026.\nAs I’m fully employed, I can only study in the evenings and during the weekend. My interests include Galois theory, coding theory, general relativity, and quantum physics. If anything, I’m a physicist at heart, disguised as an applied mathematician. While pure mathematics does manage to lure me away sometimes, it’s certainly not the main course of my appetite.\n\n\nCurrent projects\n\nI write little articles on OpenCurve, a website with a bit of maths and physics for everyone.\nAt the moment, I’m studying module M820 Calculus of Variations and Advanced Calculus.\nI write little notes on this Blog.\n\n\n\nChartered bodies/learned societies\n\nMember of the Institute of Physics (IOP)\nAssociate Member of the Institute of Mathematics and its Applications (IMA)\n\n\n\nTalks\n\nOn 18 December 2026, I gave a talk on quantum physics (and why fundamental research is of vital importance) to members of Probus, the Zelhem chapter. Probus is a network of local clubs for retired and semi-retired professionals, offering fellowship and guest lectures.\n\n\n\nContact\n\nE-mail: e-mail\nBlueSky: @kjrunia.bsky.social\nMastodon: @kjrunia@mathstodon.xyz\nLinkedIn: kjrunia"
   },
   {
-    "objectID": "nl/posts/index.html",
-    "href": "nl/posts/index.html",
+    "objectID": "posts/index.html",
+    "href": "posts/index.html",
     "title": "Blog",
     "section": "",
-    "text": "Blog\n\n\n\n\n\n\n\n\n\n\nMijn strijd tegen mensen die ‘of’ gebruiken\n\n\n\n\n\n\n\n\n27 dec 2026\n\n\n\n\n\nGeen overeenkomsten"
+    "text": "Blog\n\n\n\n\n\n\n\n\n\nNo matching items"
   }
 ]

@@ -1,23 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://kjrunia.online/nl/posts/index.html</loc>
+    <lastmod>2026-12-27T17:03:20.877Z</lastmod>
+  </url>
+  <url>
     <loc>https://kjrunia.online/nl/index.html</loc>
     <lastmod>2026-12-27T17:03:20.911Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kjrunia.online/nl/posts/mijn-strijd-tegen-mensen-die-of-gebruiken/index.html</loc>
-    <lastmod>2026-12-27T18:21:59.673Z</lastmod>
-  </url>
-  <url>
-    <loc>https://kjrunia.online/posts/index.html</loc>
-    <lastmod>2026-12-27T17:03:20.860Z</lastmod>
   </url>
   <url>
     <loc>https://kjrunia.online/index.html</loc>
     <lastmod>2026-12-27T17:24:25.374Z</lastmod>
   </url>
   <url>
-    <loc>https://kjrunia.online/nl/posts/index.html</loc>
-    <lastmod>2026-12-27T17:03:20.877Z</lastmod>
+    <loc>https://kjrunia.online/posts/index.html</loc>
+    <lastmod>2026-12-27T17:03:20.860Z</lastmod>
   </url>
 </urlset>

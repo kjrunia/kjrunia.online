@@ -1,12 +1,10 @@
 [
   {
-    "listing": "/posts/index.html",
+    "listing": "/nl/posts/index.html",
     "items": []
   },
   {
-    "listing": "/nl/posts/index.html",
-    "items": [
-      "/nl/posts/mijn-strijd-tegen-mensen-die-of-gebruiken/index.html"
-    ]
+    "listing": "/posts/index.html",
+    "items": []
   }
 ]
