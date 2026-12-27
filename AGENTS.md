@@ -4,8 +4,9 @@ Personal website of KJ Runia (Quarto). Live: **https://kjrunia.online**, public 
 
 ## Pages & content
 
-- `index.qmd` — landing page, doubles as About. KJ edits it often: always verify against the file. Section order: `# About me` (opens with standalone "Hi,"; graduation photo inline at start of first bio paragraph) → `# Current projects` (OpenCurve, M820) → `# Chartered bodies/learned societies` (IOP, IMA) → `# Talks` (e.g. quantum physics + importance of fundamental research for Probus, Zelhem chapter, 18 Dec 2026) → `# Contact` (BlueSky, Mastodon, LinkedIn).
+- `index.qmd` — landing page, doubles as About. KJ edits it often: always verify against the file. Section order: `# About me` (opens with standalone "Hi,"; graduation photo inline at start of first bio paragraph) → `# Current projects` (OpenCurve, M820, Blog) → `# Chartered bodies/learned societies` (IOP, IMA) → `# Talks` (e.g. quantum physics + importance of fundamental research for Probus, Zelhem chapter, 18 Dec 2026) → `# Contact` (E-mail, BlueSky, Mastodon, LinkedIn).
 - `nl/index.qmd` — Dutch mirror, same order: `# Over mij` → `# Huidige projecten` → `# Beroepsorganisaties/wetenschappelijke genootschappen` → `# Lezingen` → `# Contact`. `nl/_metadata.yml`: `lang: nl`. Organization names and OpenCurve stay untranslated; headings translated. `# Talks` / `# Lezingen`: 18 Dec 2026 quantum physics talk for Probus Zelhem, with a one-sentence description of Probus; EN links to https://en.wikipedia.org/wiki/Probus_Clubs, NL to https://nl.wikipedia.org/wiki/Probus_%28club%29 (URL-encoded parentheses — plain `()` breaks the Markdown link).
+- `blog.qmd` + `nl/blog.qmd` — Blog pages (added 2026-12-27), linked from the Current projects / Huidige projecten bullets ("this Blog" / "dit Blog"); deliberately no navbar item (yet). Placeholder content for now: "Brewing" (EN) / "Brouwen" (NL). Same frontmatter pattern as the index pages, with `pagetitle: "Blog"`.
 - `flags/` — `netherlands.svg`, `united-kingdom.svg` (source: `~/Documents/Vibe`); `images/graduation.webp` — 599×338, ~57 kB (source `~/Documents/Vibe/Graduation.webp`; KJ supplies sized file himself). Both dirs under `project.resources`.
 - Graduation photo: plain `<img class="grad-photo">` inline at start of first bio paragraph (after "Hi,") on both pages, so floated top aligns with paragraph top. Wide screens: float right, 220 px. ≤600 px: no float, centered above text, `width: min(100%, 320px)` (avoid narrow text strip on phones). CSS in `_quarto.yml` header block: `pointer-events: none`, `user-select: none` (deters casual copying; KJ knows devtools still works), straight 2px border (sketchy border-radius looked broken at edges; KJ chose straight).
 
@@ -25,7 +26,7 @@ Personal website of KJ Runia (Quarto). Live: **https://kjrunia.online**, public 
 ## Deliberately absent (do not recreate unless KJ asks)
 
 - No `about.qmd` (About lives on landing page); no `projects.qmd` (dropped for now, no navbar link).
-- No GitHub references — KJ wants none for the time being. Contact = BlueSky, Mastodon, LinkedIn.
+- No GitHub references — KJ wants none for the time being. Contact = E-mail, BlueSky, Mastodon, LinkedIn.
 
 ## Writing conventions
 
@@ -35,7 +36,7 @@ Personal website of KJ Runia (Quarto). Live: **https://kjrunia.online**, public 
 
 ## Links
 
-- Planned email: **mail@kjrunia.online** (2026-12) via iCloud+ Custom Email Domain (MX/SPF/DKIM at registrar Vimexx), to survive institutional moves. Not active yet; add to Contact once it works.
+- **Public email: kj@kjrunia.online** (active since 2026-12-27, iCloud+ Custom Email Domain — see DNS section). Live in both Contact sections since 2026-12-27 as `<a class="obf-email" data-user="kj" data-domain="kjrunia.online">e-mail</a>`; the include-after-body script in `_quarto.yml` assembles href (`mailto:`) and visible text client-side (no `@` in the served HTML). Keep new email links in this same pattern; do not inline the address.
 - OpenCurve: https://opencurve.info
 - M820: https://www.open.ac.uk/postgraduate/modules/m820/
 - IOP: https://www.iop.org/ · IMA: https://ima.org.uk/
@@ -50,5 +51,7 @@ Personal website of KJ Runia (Quarto). Live: **https://kjrunia.online**, public 
 ## DNS & email (registrar Vimexx; ns.zxcs.be/.eu/.nl)
 
 - `@`: 4 A records 185.199.108.153–111.153; 4 AAAA 2606:50c0:8000::153–8003::153. `www`: CNAME → `kjrunia.github.io`. `ftp`/`mail`: A/AAAA → Vimexx host 185.104.28.238. TTL 24h.
-- **Email deliberately unconfigured:** no MX; SPF `v=spf1 -all`; DMARC `p=reject` (nobody may send as this domain). If email is activated later: add provider's MX and replace SPF with the provider's string — never two SPF records.
+- **Email ACTIVE since 2026-12-27 via iCloud+ Custom Email Domain** (Apple custom domain = full hosting, not an alias): `@` MX 10 → mx01.mail.icloud.com + mx02.mail.icloud.com; `@` TXT `apple-domain=YDoyMX3V4beOeOyZ`; SPF replaced with `v=spf1 include:icloud.com ~all` (old `-all` record removed; never two SPF records); `sig1_domainkey` CNAME → `sig1.dkim.kjrunia.online.at.icloudmailadmin.com.`. Public address: **kj@kjrunia.online** (chosen over mail@ — personal brand, memorable; mail@ was deleted, not kept as a signup workhorse). "Allow All Incoming Messages" (catch-all) deliberately OFF. KJ's default sending address remains klaasjanrunia@me.com; kj@kjrunia.online is chosen per-message via the From picker. DMARC `p=reject` kept (iCloud DKIM aligns, so it passes).
+- **Propagation note (added 2026-12-27 15:48 UTC):** the email DNS changes above were still propagating at that time (TTL 24h). Google 8.8.8.8 still served only the old `v=spf1 -all`; Cloudflare 1.1.1.1 served both old and new SPF records simultaneously (two SPF records = SPF permerror at receivers); the authoritative ns.zxcs.* already had the correct new records. Do not troubleshoot email deliverability before ~2026-12-28 15:48 UTC; re-check TXT records after that.
+- When adding the address to the site's Contact section, use the JS-assembled mailto pattern (data-user/data-domain split) rather than plain-text `@` — see the agreed obfuscation approach; plain `()` in URLs must be %-encoded.
 - **HTTPS:** cert still not issued as of 2026-12-27. DNS verified correct worldwide (authoritative ns.zxcs.*, Google 8.8.8.8, Cloudflare 1.1.1.1; no CAA) and Pages actually serves the domain over HTTP (apex 200 OK; www 301→apex, which only Pages does for mapped domains), yet Settings → Pages shows "DNS check unsuccessful / NotServedByPagesError" — suspected stale DNS caches at GitHub (zone TTL/negative cache 24h). Remove/re-add of the custom domain was already tried on 2026-12-27 and did not help; do not repeat blindly. Wait for caches to expire (~24h after the DNS change), optionally click "Check again"; once verification passes the cert is issued automatically — then enable "Enforce HTTPS".

@@ -16,6 +16,7 @@ As I'm fully employed, I can only study in the evenings and during the weekend. 
 
 - I write little articles on [OpenCurve](https://opencurve.info), a website with a bit of maths and physics for everyone.
 - At the moment, I'm studying module [M820 Calculus of Variations and Advanced Calculus](https://www.open.ac.uk/postgraduate/modules/m820/).
+- I write little notes on [this Blog](blog.qmd).
 
 # Chartered bodies/learned societies
 
@@ -28,6 +29,7 @@ As I'm fully employed, I can only study in the evenings and during the weekend. 
 
 # Contact
 
+- E-mail: <a href="#" class="obf-email" data-user="kj" data-domain="kjrunia.online">e-mail</a>
 - BlueSky: [@kjrunia.bsky.social](https://bsky.app/profile/kjrunia.bsky.social)
 - Mastodon: [@kjrunia@mathstodon.xyz](https://mathstodon.xyz/@kjrunia)
 - LinkedIn: [kjrunia](https://www.linkedin.com/in/kjrunia/)

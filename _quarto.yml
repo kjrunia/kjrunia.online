@@ -157,5 +157,14 @@ format:
                 }
               }
             });
+
+            // E-mailadres pas in de browser in elkaar zetten, zodat
+            // scrapers die alleen HTML lezen geen adres met @ vinden.
+            // In de .qmd-pagina's staat alleen data-user/data-domain.
+            document.querySelectorAll('a.obf-email').forEach(a => {
+              const addr = a.dataset.user + '@' + a.dataset.domain;
+              a.setAttribute('href', 'mailto:' + addr);
+              a.textContent = addr;
+            });
           })();
           </script>

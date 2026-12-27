@@ -16,6 +16,7 @@ Omdat ik fulltime werk, kan ik alleen 's avonds en in het weekend studeren. Mijn
 
 - Ik schrijf kleine artikelen op [OpenCurve](https://opencurve.info), een website met een beetje wiskunde en natuurkunde voor iedereen.
 - Op dit moment volg ik de module [M820 Calculus of Variations and Advanced Calculus](https://www.open.ac.uk/postgraduate/modules/m820/).
+- Ik schrijf kleine notities op [dit Blog](blog.qmd).
 
 # Beroepsorganisaties/wetenschappelijke genootschappen
 
@@ -28,6 +29,7 @@ Omdat ik fulltime werk, kan ik alleen 's avonds en in het weekend studeren. Mijn
 
 # Contact
 
+- E-mail: <a href="#" class="obf-email" data-user="kj" data-domain="kjrunia.online">e-mail</a>
 - BlueSky: [@kjrunia.bsky.social](https://bsky.app/profile/kjrunia.bsky.social)
 - Mastodon: [@kjrunia@mathstodon.xyz](https://mathstodon.xyz/@kjrunia)
 - LinkedIn: [kjrunia](https://www.linkedin.com/in/kjrunia/)
