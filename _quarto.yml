@@ -1,6 +1,14 @@
 project:
   type: website
   output-dir: _site
+  # Opt-in publiceren: ALLEEN deze bestanden worden gerenderd (KJ 2026-12-27).
+  # Een nieuwe post pas publiceren door hem hier toe te voegen + render + deploy.
+  # nu niet in deze lijst = bron staat wel op GitHub, maar verschijnt niet op de site.
+  render:
+    - index.qmd
+    - nl/index.qmd
+    - posts/index.qmd
+    - nl/posts/index.qmd
   resources:
     - CNAME
     - flags/
