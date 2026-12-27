@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://kjrunia.online/blog.html</loc>
+    <lastmod>2026-12-27T15:48:26.388Z</lastmod>
+  </url>
+  <url>
     <loc>https://kjrunia.online/nl/index.html</loc>
-    <lastmod>2026-12-27T14:27:36.149Z</lastmod>
+    <lastmod>2026-12-27T15:48:26.478Z</lastmod>
   </url>
   <url>
     <loc>https://kjrunia.online/index.html</loc>
-    <lastmod>2026-12-27T14:26:52.510Z</lastmod>
+    <lastmod>2026-12-27T15:48:26.451Z</lastmod>
+  </url>
+  <url>
+    <loc>https://kjrunia.online/nl/blog.html</loc>
+    <lastmod>2026-12-27T15:48:26.421Z</lastmod>
   </url>
 </urlset>

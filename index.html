@@ -230,6 +230,7 @@ h2 { clear: both; }
 <ul>
 <li>I write little articles on <a href="https://opencurve.info">OpenCurve</a>, a website with a bit of maths and physics for everyone.</li>
 <li>At the moment, I’m studying module <a href="https://www.open.ac.uk/postgraduate/modules/m820/">M820 Calculus of Variations and Advanced Calculus</a>.</li>
+<li>I write little notes on <a href="./blog.html">this Blog</a>.</li>
 </ul>
 </section>
 <section id="chartered-bodieslearned-societies" class="level1">
@@ -248,6 +249,7 @@ h2 { clear: both; }
 <section id="contact" class="level1">
 <h1>Contact</h1>
 <ul>
+<li>E-mail: <a href="#" class="obf-email" data-user="kj" data-domain="kjrunia.online">e-mail</a></li>
 <li>BlueSky: <a href="https://bsky.app/profile/kjrunia.bsky.social"><span class="citation" data-cites="kjrunia.bsky.social">@kjrunia.bsky.social</span></a></li>
 <li>Mastodon: <a href="https://mathstodon.xyz/@kjrunia"><span class="citation" data-cites="kjrunia">@kjrunia</span><span class="citation" data-cites="mathstodon.xyz">@mathstodon.xyz</span></a></li>
 <li>LinkedIn: <a href="https://www.linkedin.com/in/kjrunia/">kjrunia</a></li>
@@ -682,6 +684,15 @@ h2 { clear: both; }
         }
       }
     }
+  });
+
+  // E-mailadres pas in de browser in elkaar zetten, zodat
+  // scrapers die alleen HTML lezen geen adres met @ vinden.
+  // In de .qmd-pagina's staat alleen data-user/data-domain.
+  document.querySelectorAll('a.obf-email').forEach(a => {
+    const addr = a.dataset.user + '@' + a.dataset.domain;
+    a.setAttribute('href', 'mailto:' + addr);
+    a.textContent = addr;
   });
 })();
 </script>
