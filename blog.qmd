@@ -1,9 +1,0 @@
----
-pagetitle: "Blog"
-anchor-sections: false
-toc: false
----
-
-# Blog
-
-Brewing
