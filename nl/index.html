@@ -193,7 +193,7 @@ h2 { clear: both; }
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../posts/index.html"> 
-<span class="menu-text">Blog</span></a>
+<span class="menu-text">Little notes</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -234,7 +234,7 @@ h2 { clear: both; }
 <ul>
 <li>Ik schrijf kleine artikelen op <a href="https://opencurve.info">OpenCurve</a>, een website met een beetje wiskunde en natuurkunde voor iedereen.</li>
 <li>Op dit moment volg ik de module <a href="https://www.open.ac.uk/postgraduate/modules/m820/">M820 Calculus of Variations and Advanced Calculus</a>.</li>
-<li>Ik schrijf kleine notities op <a href="../nl/posts/index.html">dit Blog</a>.</li>
+<li>Ik schrijf kleine notities op <a href="../nl/posts/index.html">Little notes</a>.</li>
 </ul>
 </section>
 <section id="beroepsorganisatieswetenschappelijke-genootschappen" class="level1">
@@ -671,8 +671,8 @@ h2 { clear: both; }
       const item = a.closest('.nav-item');
       if (item) item.style.display = 'none';
     }
-    // Home-, Blog- en taalknoppen als outline-knop in de primaire themakleur
-    if (label === 'Home' || label === 'Blog' || label === 'EN' || label === 'NL') {
+    // Home-, Little notes- en taalknoppen als outline-knop in de primaire themakleur
+    if (label === 'Home' || label === 'Little notes' || label === 'EN' || label === 'NL') {
       a.classList.add('btn', 'btn-outline-primary');
     }
     if (label === 'Home') {
@@ -688,28 +688,29 @@ h2 { clear: both; }
         }
       }
     }
-    if (label === 'Blog') {
+    if (label === 'Little notes') {
       if (isNL) {
-        // Op NL-pagina's wijst Blog naar het Nederlandse
-        // blog-overzicht; Quarto laat de statische link naar de
-        // EN-blog staan.
+        // Op NL-pagina's wijst Little notes naar het Nederlandse
+        // overzicht; Quarto laat de statische link naar de
+        // EN-versie staan.
         a.setAttribute('href', '/nl/posts/');
         if (path === '/nl/posts/') {
-          // Quarto markeert op de NL-blog de statische EN-link niet
-          // als actief; markeer de Blog-knop hier zelf. De knop wijst
-          // nu naar de huidige pagina, dus aria-current klopt ook.
+          // Quarto markeert op de NL-overzichtspagina de statische
+          // EN-link niet als actief; markeer de Little notes-knop
+          // hier zelf. De knop wijst nu naar de huidige pagina,
+          // dus aria-current klopt ook.
           a.classList.add('active');
           a.setAttribute('aria-current', 'page');
         } else if (path.startsWith('/nl/posts/')) {
           // Op een individuele blogpost wijst de knop naar het
-          // blog-overzicht, niet naar de huidige pagina: wel actief
+          // overzicht, niet naar de huidige pagina: wel actief
           // markeren, maar zonder aria-current="page".
           a.classList.add('active');
         }
       } else if (path.startsWith('/posts/') && path !== '/posts/') {
-        // Op een EN-blogpost markeert Quarto de Blog-knop niet
-        // actief; de knop wijst naar het overzicht, niet naar de
-        // huidige pagina: wel actief, zonder aria-current="page".
+        // Op een EN-blogpost markeert Quarto de Little notes-knop
+        // niet actief; de knop wijst naar het overzicht, niet naar
+        // de huidige pagina: wel actief, zonder aria-current="page".
         a.classList.add('active');
       }
     }
