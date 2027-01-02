@@ -1,0 +1,19 @@
+---
+title: "Dichotomanie: een chronische ziekte van de denkende mens"
+date: 2027-01-02
+# description: "Korte samenvatting die bij het artikel op de blog-overzichtspagina verschijnt — invullen zodra de tekst klaar is."
+---
+
+Een van mijn [_pet peeves_](https://en.wikipedia.org/wiki/Pet_peeve) is dat mensen op een schijnbare tegenspraak wijzen. Het woord 'schijnbaar' is hier relevant, want ik doel specifiek op nep-contradicties die vervolgens onterecht als geldig tegenargument worden bestempeld.
+
+Concreet voorbeeld: vader zegt tegen zoon dat roken slecht is voor de gezondheid, dus het wordt zoon verboden om te roken zolang hij nog bij zijn ouders woont. Zoon werpt tegen dat vader zelf rookt als een ketter.
+
+Ik heb ooit, op een blauwe maandag in de jaren negentig van de vorige eeuw, een tijdje rechten gestudeerd. De eerste drie maanden maakten we kennis met de propositielogica. We kunnen deze discussie analyseren zoals dat hierin gedaan wordt.
+
+- P: roken is slecht voor de gezondheid
+- N: ouders horen hun kind te beschermen tegen ongezond gedrag
+- Q: een rookverbod is gerechtvaardigd
+
+Als P en N waar zijn, dan is Q waar. P en N zijn waar, dus Q is waar.
+
+Dit is een geldige redenering en daarmee een geldige conclusie. Deze redenering heeft een naam: _modus ponens_ (de manier van bevestiging door bevestiging) en werd door Theophrastus (ca. $-370$ tot $-286$, ISO 8601) voor het eerst beschreven.

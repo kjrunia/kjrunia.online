@@ -10,6 +10,6 @@ project:
   render:
     # Drafts (posts die nog niet gepubliceerd zijn). LET OP: drafts moeten
     # buiten het bereik van listing-globs blijven (bijv. "*/index.qmd" in
-    # nl/posts/index.qmd) — Quarto kopieert glob-gematchte bestanden naar
+    # nl/littlenotes/index.qmd) — Quarto kopieert glob-gematchte bestanden naar
     # _site, ook als ze niet gerenderd worden (lek getest 2026-12-27).
-    - nl/drafts/mijn-strijd-tegen-mensen-die-of-gebruiken/index.qmd
+    - nl/drafts/dichotomanie/index.qmd

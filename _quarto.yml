@@ -8,8 +8,8 @@ project:
   render:
     - index.qmd
     - nl/index.qmd
-    - posts/index.qmd
-    - nl/posts/index.qmd
+    - littlenotes/index.qmd
+    - nl/littlenotes/index.qmd
   resources:
     - CNAME
     - flags/
@@ -25,7 +25,7 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - href: posts/index.qmd
+      - href: littlenotes/index.qmd
         text: Little notes
     right:
       - href: index.qmd
@@ -40,6 +40,15 @@ format:
     grid:
       body-width: 700px
     include-in-header:
+      - text: |
+          <!-- Merriweather (Google Font): het lettertype van de artikeltekst
+               van blogposts, net als op OpenCurve. De css2-stylesheet wordt
+               sitewide geladen, maar de fontbestanden zelf alleen op
+               postpagina's: daar pas wordt de font-family toegepast (CSS
+               hieronder; body-klasse 'post-page' via het after-body-script). -->
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap">
       - text: |
           <style>
           /* Vlaggen in de navbar: even hoog als de letters (cap height) en
@@ -95,6 +104,17 @@ format:
             margin: 0.75rem;
           }
 
+          /* Navbar-titel in hetzelfde lettertype als de knoppen (Neucha,
+             het broodtekst-font van het thema) in plaats van Cabin Sketch
+             (het koppen-font dat het thema standaard aan .navbar-brand
+             geeft), en even groot als de knoptekst. Keuze van KJ,
+             2027-01-02. De selector is bewust specifieker dan de
+             themaregel .navbar-brand. */
+          .navbar .navbar-brand {
+            font-family: Neucha, -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 1rem;
+          }
+
           /* Home-link als outline-knop (klassen worden via script gezet).
              De navbar-regels zijn specifieker dan .btn, dus hieronder
              worden padding, rand en (hover/active-)kleuren expliciet
@@ -133,7 +153,73 @@ format:
           #quarto-content li:last-child {
             margin-bottom: 0;
           }
+
+          /* Tabel-hover: rij licht op als de muis erover staat.
+             Bewust globaal voor alle tabellen; Sketchy heeft hover
+             alleen ingebouwd voor .table-hover op het <table>-element,
+             wat vanuit Markdown niet te zetten is. */
+          #quarto-content table tbody tr:hover > * {
+            background-color: #f0ead6;
+          }
+
+          /* Tabelkop: zachte tint, iets donkerder dan de hover-kleur
+             zodat kop, hover-rij en witte cellen een samenhangende
+             'highlighter'- Familie vormen. */
+          #quarto-content table thead th {
+            background-color: #eaddbe;
+          }
+
+          /* Alerts: het laatste element in een alert (p of ul) houdt
+             normaal zijn alineamarge, waardoor onderin een extra
+             lege regel ontstaat bovenop de alert-padding. */
+          #quarto-content .alert > :last-child {
+            margin-bottom: 0;
+          }
+
+          /* Koppen: geen scheidingslijn onder h2 (Sketchy/Quarto zet die
+             standaard onder h1... eigenlijk alleen onder h2) en kleinere
+             maat vanaf h2 en lager, zodat het verschil met h1 (dat een
+             streepje heeft maar als # onzichtbaar onder de titel hangt)
+             niet verwarrend werkt. */
+          #quarto-content h2 {
+            border-bottom: none;
+            font-size: 1.5rem;
+          }
+          #quarto-content h3 {
+            font-size: 1.25rem;
+          }
+          #quarto-content h4 {
+            font-size: 1.1rem;
+          }
+
+          /* Artikeltekst van blogposts in Merriweather (zelfde lettertype
+             als de broodtekst op OpenCurve; keuze van KJ, 2027-01-02).
+             De body-klasse 'post-page' wordt door het after-body-script
+             gezet op pagina's onder /littlenotes/<slug>/ en /nl/littlenotes/<slug>/
+             (plus drafts in preview); overzichtspagina's, homepage en de
+             rest van de site houden de lettertypen van het Sketchy-thema.
+             Koppen blijven bewust in het themafont. */
+          body.post-page #quarto-content p,
+          body.post-page #quarto-content li,
+          body.post-page #quarto-content blockquote {
+            font-family: 'Merriweather', Georgia, serif;
+            /* Leeservaring als op OpenCurve: iets grotere tekst en
+               ruime regelafstand. 1.125rem = ca. 18px. */
+            font-size: 1.125rem;
+            line-height: 1.8;
+            /* Merriweather 400 is naast het dunne Neucha van het
+               Sketchy-thema erg zwaar (oogt als vet); Light (300) houdt
+               het seriffe-karakter maar past bij de speelse site. */
+            font-weight: 300;
+          }
           </style>
+      - text: |
+          <script>
+          // MathJax 4-font: STIX2 (keuze van KJ, 2026-12-27, na fonttest-vergelijking).
+          // Dit script moet vóór de (deferred) mathjax@4-loader landen;
+          // include-in-header zorgt daarvoor (geverifieerd in de render).
+          window.MathJax = { output: { font: 'mathjax-stix2' } };
+          </script>
     include-after-body:
       - text: |
           <script>
@@ -143,6 +229,14 @@ format:
             const path = window.location.pathname.replace(/\/index\.html$/, '/');
             const isNL = path === '/nl/' || path.startsWith('/nl/');
             const isNLHome = path === '/nl/';
+            // Blog-/draftpagina's markeren met een body-klasse, zodat de
+            // artikeltekst in Merriweather kan renderen (CSS in de header).
+            // Matcht /littlenotes/<slug>/, /nl/littlenotes/<slug>/ en de
+            // drafts onder /drafts/<slug>/ en /nl/drafts/<slug>/
+            // (preview-profiel).
+            if (/^\/(?:nl\/)?(?:littlenotes|drafts)\/[^/]+\/?$/.test(path)) {
+              document.body.classList.add('post-page');
+            }
             document.querySelectorAll('.navbar .nav-link').forEach(a => {
               const label = (a.querySelector('.menu-text')?.textContent || '').trim();
               const hide = (isNL && label === 'NL') || (!isNL && label === 'EN');
@@ -172,21 +266,21 @@ format:
                   // Op NL-pagina's wijst Little notes naar het Nederlandse
                   // overzicht; Quarto laat de statische link naar de
                   // EN-versie staan.
-                  a.setAttribute('href', '/nl/posts/');
-                  if (path === '/nl/posts/') {
+                  a.setAttribute('href', '/nl/littlenotes/');
+                  if (path === '/nl/littlenotes/') {
                     // Quarto markeert op de NL-overzichtspagina de statische
                     // EN-link niet als actief; markeer de Little notes-knop
                     // hier zelf. De knop wijst nu naar de huidige pagina,
                     // dus aria-current klopt ook.
                     a.classList.add('active');
                     a.setAttribute('aria-current', 'page');
-                  } else if (path.startsWith('/nl/posts/')) {
+                  } else if (path.startsWith('/nl/littlenotes/')) {
                     // Op een individuele blogpost wijst de knop naar het
                     // overzicht, niet naar de huidige pagina: wel actief
                     // markeren, maar zonder aria-current="page".
                     a.classList.add('active');
                   }
-                } else if (path.startsWith('/posts/') && path !== '/posts/') {
+                } else if (path.startsWith('/littlenotes/') && path !== '/littlenotes/') {
                   // Op een EN-blogpost markeert Quarto de Little notes-knop
                   // niet actief; de knop wijst naar het overzicht, niet naar
                   // de huidige pagina: wel actief, zonder aria-current="page".

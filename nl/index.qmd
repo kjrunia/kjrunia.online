@@ -16,7 +16,7 @@ Omdat ik fulltime werk, kan ik alleen 's avonds en in het weekend studeren. Mijn
 
 - Ik schrijf kleine artikelen op [OpenCurve](https://opencurve.info), een website met een beetje wiskunde en natuurkunde voor iedereen.
 - Op dit moment volg ik de module [M820 Calculus of Variations and Advanced Calculus](https://www.open.ac.uk/postgraduate/modules/m820/).
-- Ik schrijf kleine notities in [Little notes](posts/index.qmd).
+- Ik schrijf kleine notities in [Little notes](littlenotes/index.qmd).
 
 # Beroepsorganisaties/wetenschappelijke genootschappen
 
