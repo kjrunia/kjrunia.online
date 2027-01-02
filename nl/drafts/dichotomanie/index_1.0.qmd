@@ -1,0 +1,179 @@
+---
+title: "Dichotomanie: een chronische ziekte van de denkende mens"
+date: 2026-12-27
+# description: "Korte samenvatting die bij het artikel op de blog-overzichtspagina verschijnt — invullen zodra de tekst klaar is."
+---
+
+Op de middelbare school leerden we in de les wiskunde al snel dat een vergelijking meer dan één oplossing kan hebben. Neem een simpele vergelijking als deze:
+
+$$ x^2 = 4. $$
+
+Oftewel, iets-kwadraat is vier. Welk getal vermenigvuldigd met zichzelf is vier? Iedereen weet meteen dat dit natuurlijk 2 is. Dat is echter niet het enige antwoord. Misschien is het wat weggezakt sinds de middelbare school, maar -2 keer -2 is óók 4.
+
+Nu kunnen we dus de volledige oplossing geven:
+
+$$ x = 2 \vee x=-2. $$
+
+Dat tekentje $\vee$, dat op een v lijkt, betekent 'of'. Met andere woorden, de oplossing voor $x^2 = 4$ is
+
+- $x=2$
+- of $x=-2$
+- of *allebei*.
+
+Vooral die laatste was een noviteit voor ons pubers, maar in de wiskunde is een zogenaamde inclusieve-of heel gebruikelijk. Het mooie van pubers is echter dat de hersenen nog heel erg plastisch zijn: ze kunnen zodanig veranderen, dat ze nieuwe informatie zonder veel moeite kunnen integreren met de bestaande informatie.
+
+Ik leerde van mijn leraar wiskunde in de vijfde klas van de middelbare school nog iets nieuws: complexe getallen. Hij gaf mij zijn studieboekje dat hij gebruikte in het eerste jaar van zijn wiskundestudie. In de complexe getallen heeft een vergelijking van graad $n$ precies $n$ oplossingen; dat is de hoofdstelling van de algebra. Neem bijvoorbeeld:
+
+$$ x^4 = 1. $$
+
+Met $i^2 = -1$ zijn er vier oplossingen:
+
+$$ x = 1 \vee x = -1 \vee x = i \vee x = -i. $$
+
+Oftewel, de oplossing voor $x^4 = 1$ is
+
+- $x = 1$
+- of $x = -1$
+- of $x = i$
+- of $x = -i$
+- of *alle vier*.
+
+# Proposities
+
+Tijdens mijn studies rechten (niet afgemaakt) en filosofie (ook niet afgemaakt) leerden we de beginselen van de propositielogica, de eenvoudigste tak van de logica. Een propositie is een uitspraak die waar of onwaar is. Het is gebruikelijk om proposities namen te geven, zoals P of Q.
+
+De filosoof Ludwig Wittgenstein (1889-1951) en wiskundige en logicus Emil Post (1897-1954) publiceerden onafhankelijk van elkaar zogenaamde waarheidstabellen, die later fundamenteel zouden blijken in de elektronica en de informatica.
+
+Een van de eerste programmeertalen die ik mezelf eigen maakte, was GW-BASIC. Die kende onder andere de logische operatoren OR en XOR. De OR werkte precies als bij een logische schakeling met transistoren in mijn oude [elektronica-kit](https://www.radiomuseum.org/r/kosmos_electronic_explorer_x2000.html).
+
+## De OR-operator
+
+Stel, we hebben twee statements die we P en Q noemen. Ze kunnen ieder waar of onwaar zijn.
+
+::: {.alert .alert-info}
+Voorbeeld:
+
+- P: Volksrepubliek Vólkskaja Kosdolensk valt het koninkrijk Kyngsdømet Gråstenshavn binnen om het te veroveren
+- Q: Kyngsdømet Gråstenshavn doodt honderden soldaten van Vólkskaja Kosdolensk
+:::
+
+En stel, we definiëren R als volgt:
+
+$$ R = P \ \text{OR} \ Q $$ {#eq-of}
+
+dan kan de uitkomst voor R ook waar of onwaar zijn, afhankelijk van wat P en Q zijn.
+
+Als R waar is, dan is dat een bedreiging voor de veiligheid van de kinderen in die regio. Als R onwaar is, zijn de kinderen veilig. We kunnen dit als volgt in een tabelletje zetten:
+
+| P<br>Volksrepubliek Vólkskaja Kosdolensk valt het koninkrijk Kyngsdømet Gråstenshavn binnen om het te veroveren | Q<br>Kyngsdømet Gråstenshavn doodt honderden soldaten van Vólkskaja Kosdolensk<br>&nbsp; | R<br>Bedreiging voor de veiligheid van de kinderen in die regio<br>&nbsp; |
+|:--:|:--:|:-:|
+| Onwaar | Onwaar | Onwaar |
+| Waar | Onwaar | Waar |
+| Onwaar | Waar | Waar |
+| Waar | Waar | Waar |
+
+Het bovenstaande tabelletje is een volledige uitwerking van het logische verband OR zoals we dat hebben gedefinieerd in @eq-of. En als we het in woorden uitdrukken, klinkt het ook heel logisch:
+
+- Alleen als P en Q onwaar zijn, is er geen sprake van een bedreiging van de veiligheid van de kinderen in de regio (R is onwaar).
+- Als P waar is, onafhankelijk van of Q waar is, dan is er sprake van een bedreiging van de veiligheid van de kinderen in de regio (R is waar)
+- Als Q waar is, onafhankelijk van of P waar is, dan is er ook sprake van een bedreiging van de veiligheid van de kinderen in de regio (R is waar)
+- Als P en Q waar zijn, dan is er natuurlijk óók sprake van een bedreiging van de veiligheid van de kinderen in de regio (R is waar)
+
+Dus wanneer is R waar?
+
+- Als P waar is
+- of als Q waar is
+- of als *allebei* waar zijn.
+
+In de informatica en de elektrotechniek is OR dus de inclusieve-of, zoals $\vee$ dat in de wiskunde is.
+
+## De XOR-operator
+
+De andere operator uit GW-BASIC is XOR: de exclusieve-of.
+
+R is waar
+
+- als P waar is en Q onwaar is
+- of als P onwaar is en Q waar is
+
+R is onwaar
+
+- als P en Q waar zijn
+- of als P en Q onwaar zijn
+
+Een XOR is dus een vreemde eend in de bijt, zo op het eerste gezicht. Als we de voorbeelden voor P en Q erbij pakken, krijgen we een heel gek resultaat. Kijk met name even naar de laatste combinatie:
+
+| P<br>Volksrepubliek Vólkskaja Kosdolensk valt het koninkrijk Kyngsdømet Gråstenshavn binnen om het te veroveren | Q<br>Kyngsdømet Gråstenshavn doodt honderden soldaten van Vólkskaja Kosdolensk<br>&nbsp; | R<br>Bedreiging voor de veiligheid van de kinderen in die regio<br>&nbsp;<br>&nbsp; |
+|:-:|:-:|:-:|
+| Onwaar | Onwaar | Onwaar |
+| Waar | Onwaar | Waar |
+| Onwaar | Waar | Waar |
+| Waar | Waar | Onwaar |
+
+Dus als zowel het ene land het andere land binnenvalt en het andere land soldaten doodt van het ene land, zijn de kinderen niettemin veilig!? Wel volgens een XOR.
+
+De conclusie die we hieruit trekken: een XOR, een exclusieve-of, is niet de juiste operator in deze discussie.
+
+::: {.alert .alert-info}
+Het belangrijkste verschil tussen OR en XOR:
+
+- Bij een OR-definitie *mag* de een waar zijn, of de ander, of allebei.
+- Bij een XOR-definitie *moet* óf de een óf de ander waar zijn. Beide tegelijk waar of tegelijk onwaar worden geblokkeerd.
+:::
+
+Hier komen we nog op terug.
+
+# Valse tegenstelling
+
+Waarom haalde ik hierboven de wiskunde, filosofie, informatica en elektrotechniek aan? Ik denk dat er iets van de logica te leren valt in ons dagelijks leven. Ik denk dat we er ons voordeel mee kunnen behalen. In wat we tegen elkaar zeggen en over elkaar denken. In wat we verkiezen als we moeten kiezen en in hoe we moeten handelen als we een probleem bij de horens vatten.
+
+Als we discussiëren over wat het beste is voor een groep mensen, een land, een stel landen bij elkaar, schieten we vaak in valse tegenstellingen.
+
+## Voorbeeld 1
+
+Stel dat collega's van een transgenderpersoon tegen haar blijven zeggen dat ze eigenlijk een man is. Ik zou dan zeggen: 'Laat haar met rust. Dit is wat jij ervan vindt, waarvan akte. Maar dat gezeik moet stoppen!' Een van die collega's zou dan kunnen zeggen: 'Als jij je dan zo'n zorgen maakt, kijk dan eens even naar de vrouwenrechten in de moslimlanden! Daar hoor ik je dan weer niet over.'
+
+Ook hier is het patroon hetzelfde:
+
+- P: Collega's zeggen tegen hun transvrouw-collega dat ze eigenlijk gewoon een man is (collega's).
+- Q: Vrouwen hebben weinig rechten in moslimlanden (collega's).
+- R: Er is moreel onrecht dat ik aanwijs (KJ).
+
+Laten we ook die stellingen in een tabel zetten.
+
+| P<br>Collega's zeggen tegen hun transvrouw-collega dat ze eigenlijk gewoon een man is. | Q<br>Vrouwen hebben weinig rechten in moslimlanden.<br>&nbsp; | R<br>Er is moreel onrecht dat ik aanwijs.<br>&nbsp; |
+|:-:|:-:|:-:|
+| Onwaar | Onwaar | Onwaar |
+| Waar | Onwaar | Waar |
+| Onwaar | Waar | Waar |
+| Waar | Waar | Waar |
+
+De tabel laat zien dat stelling Q onafhankelijk is van stelling P: in de laatste rij zijn beide waar, en dat laat onverlet dat R ook waar is.
+
+Waarom is dat zo? Omdat P en Q helemaal geen tegenstelling zijn: het een sluit het ander niet uit.
+
+## Voorbeeld 2
+
+Stel dat een krantenkop luidt: 'Het ICC vaardigt arrestatiebevelen uit voor Netanyahu en Gallant wegens oorlogsmisdrijven en misdrijven tegen de menselijkheid.' Ik zeg dan: 'Goed dat hier zorgvuldig naar wordt gekeken door het ICC. Niemand staat boven de internationale rechtsorde. Juist ook staatslieden niet.' Een andere lezer zou echter, bij wijze van tegenwerping, kunnen verzuchten: 'Luister KJ, het is heel simpel: Israël heeft het recht zich te verdedigen. Punt uit.'
+
+Ook hier is het patroon hetzelfde:
+
+- P: Het ICC verwijt Netanyahu en Gallant oorlogsmisdrijven en misdrijven tegen de menselijkheid (krant).
+- Q: Israël heeft het recht zich te verdedigen tegen Hamas-aanvallen zoals die van 7 oktober 2023 (andere lezer).
+- R: Er is een morele kwestie die zorgvuldige aandacht verdient (KJ).
+
+Over P hoeven we dit keer niet te twijfelen: het Internationaal Strafhof (ICC) heeft die arrestatiebevelen in november 2024 daadwerkelijk uitgevaardigd. De verwijten: uithongering als oorlogsmiddel, moord, vervolging en andere onmenselijke handelingen, en het opzettelijk aanvallen van burgers.
+
+Over Q hoeven we óók niet te twijfelen: het recht op zelfverdediging is verankerd in het Handvest van de Verenigde Naties, en een staat die wordt aangevallen mag zich verdedigen. Wat ter discussie staat, is niet dát recht, maar de manier waarop het wordt uitgeoefend: ook in zelfverdediging geldt het oorlogsrecht. En dat laatste is wat R naar voren brengt.
+
+Laten we ook deze stellingen in een tabel zetten.
+
+| P<br>Het ICC verwijt Netanyahu en Gallant oorlogsmisdrijven en misdrijven tegen de menselijkheid. | Q<br>Israël heeft het recht zich te verdedigen tegen Hamas-aanvallen zoals die van 7 oktober 2023. | R<br>Er is een morele kwestie die zorgvuldige aandacht verdient.<br>&nbsp;<br>&nbsp; |
+|:-:|:-:|:-:|
+| Onwaar | Onwaar | Onwaar |
+| Waar | Onwaar | Waar |
+| Onwaar | Waar | Waar |
+| Waar | Waar | Waar |
+
+Ook hier geldt: het een sluit het ander niet uit.
+
